@@ -297,7 +297,6 @@ class GradSLAMDataset(torch.utils.data.Dataset):
         color_path = self.color_paths[index]
         depth_path = self.depth_paths[index]
         color = np.asarray(imageio.imread(color_path), dtype=float)
-        color = self._preprocess_color(color)
         if ".png" in depth_path:
             # depth_data = cv2.imread(depth_path, cv2.IMREAD_UNCHANGED)
             depth = np.asarray(imageio.imread(depth_path), dtype=np.int64)
@@ -309,7 +308,7 @@ class GradSLAMDataset(torch.utils.data.Dataset):
             # undistortion is only applied on color image, not depth!
             color = cv2.undistort(color, K, self.distortion)
 
-        color = torch.from_numpy(color)
+        color = torch.from_numpy(self._preprocess_color(color))
         K = torch.from_numpy(K)
 
         depth = self._preprocess_depth(depth)
